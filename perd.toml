@@ -1,0 +1,17 @@
+# PERD's build and Store settings for this workflow.
+# Guide: https://perd.app/docs/workflows/publishing/#compute-class-perdtoml
+
+[compute]
+# small is 2 vCPU and 8 GiB. The method is a numpy simulation without a
+# trained model. Measured on one core, the case study of three strategies
+# takes 0.2 s, the held-out study of 120 trials 2.0 s, the random study of
+# 270 trials 4.7 s and the replay of the example well 0.06 s. The Python
+# process of all four runs peaks at 48 MB.
+class = "small"
+
+[workflow]
+summary = "Synthetic geosteering of a horizontal lateral with GR feedback, scored against the true layer, with hold and offset-plan benchmarks, a frozen held-out study and a replay of advice on an uploaded LAS well."
+tags = ["drilling", "geosteering", "trajectory", "gamma-ray", "las", "horizontal-well", "simulation"]
+category = "Drilling"
+license = "MIT"
+homepage = "https://github.com/Mechtanium/perd-geosteering-workbench"

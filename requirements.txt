@@ -1,0 +1,5 @@
+# The workflow's own Python dependencies. The build installs perd-worker
+# itself, so it is not listed here. The full Streamlit workbench of the
+# original needs the packages in pyproject.toml instead.
+numpy==2.4.1
+lasio==0.31
