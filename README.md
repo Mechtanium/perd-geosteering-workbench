@@ -31,6 +31,10 @@ The guided rule fits the trend of the last six observed centres, adds the depth 
 
 The page runs the first three operations. All of them finish within a few seconds on the `small` class.
 
+## A file of your own
+
+On the page, choose **My files** and press **Well log** and **Survey**. The buttons offer the JSON files of PERD's file manager, and `steer_well` reads the chosen ones itself. A log is stored there in the [JSON Well Log Format](https://jsonwelllogformat.org), with a depth curve and a GR curve. `python tools/to_json.py well.las` turns a LAS 2.0 file into one. A survey is a list of records, such as `[{"md_ft": 0, "inc_deg": 0, "azi_deg": 90}, ...]`, and the same script makes one from a CSV file. In a call from Python, pass connected files as `log_data` and `survey_data`, or the bytes of a LAS file as `las` and CSV text as `survey_csv`.
+
 ## Results
 
 | Check | Hold | Offset-derived plan | Guided |

@@ -17,7 +17,10 @@ import math
 import threading
 from typing import Any, AsyncIterator, Iterator
 
-from perd_worker import WorkflowStreamInput, WorkflowStreamOutput, workflow
+from perd_worker import WorkflowData, WorkflowStreamInput, WorkflowStreamOutput, workflow
+
+from las_files import las_of
+from user_files import table_of
 
 #: The value of fields without a calibrated answer, as in the LAS convention.
 NULL = -999.25
@@ -157,6 +160,8 @@ async def steer_well(
     window_ft: float = 20.0,
     section_azimuth_deg: float = 90.0,
     tie_in_tvd_ft: float = 0.0,
+    log_data: WorkflowData = None,
+    survey_data: WorkflowData = None,
 ) -> WorkflowStreamOutput[float, float, float, float, float, float, float, str, str, float]:
     """Replay GR-based steering advice along one recorded well.
 
@@ -172,7 +177,13 @@ async def steer_well(
     below centre, centre TVD, status, action, target inclination)``, one row
     per decision point. Saturated rows have -999.25 for the distance and the
     centre, because a clipped GR gives only a direction.
+
+    ``log_data`` is a well log from PERD's file manager, in the JSON Well Log Format, and takes the place of ``las``.
+
+    ``survey_data`` is a list of records with the same columns from the file manager and takes the place of ``survey_csv``.
     """
+    survey_csv = await asyncio.to_thread(table_of, survey_csv, survey_data)
+    las = await asyncio.to_thread(las_of, las, log_data)
     _check("gr_center", gr_center, -1000, 10000)
     _check("gr_gradient", gr_gradient, 1e-6, 1000)
     _check("gr_min", gr_min, -1000, 10000)

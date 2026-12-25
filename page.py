@@ -56,18 +56,18 @@ with pl.sidebar:
     split = pl.selectbox("Held-out split", ["evaluation", "random", "development"], key="split",
                          help="evaluation is the frozen held-out set of the original study.")
 
-    pl.header("Uploaded well")
-    source = pl.radio("Source", ["Bundled example", "Upload LAS and survey"], key="source")
-    las, survey, problem = b"", "", None
+    pl.header("Recorded well")
+    source = pl.radio("Source", ["Bundled example", "My files"], key="source")
+    log, survey, problem = None, None, None
     if source != "Bundled example":
-        las_file = pl.file_uploader("LAS 2.0 file", type=["las", "LAS"], key="las",
-                                    help="A depth curve and a GR curve.")
-        survey_file = pl.file_uploader("Survey CSV", type=["csv"], key="survey",
-                                       help="Columns md_ft, inc_deg and azi_deg, from MD 0 or the tie-in.")
-        las = las_file.read() if las_file is not None else b""
-        survey = survey_file.read().decode("utf-8", errors="replace") if survey_file is not None else ""
-        if not las or not survey:
-            problem = "Upload both files to begin."
+        log = pl.get_data("Well log", type="json", key="log",
+                          help="A log with a depth curve and a GR curve in the JSON Well Log Format. "
+                               "tools/to_json.py in the workflow's repository makes one from a LAS file.")
+        survey = pl.get_data("Survey", type="json", key="survey",
+                             help="A list of records with the fields md_ft, inc_deg and azi_deg, from MD 0 or the tie-in. "
+                                  "tools/to_json.py makes one from a CSV file.")
+        if log is None or survey is None:
+            problem = "Choose both files to begin."
     gr_curve = pl.text_input("GR curve name", "", key="gr_curve", placeholder="found automatically")
     gr_center = pl.number_input("GR at the layer centre (API)", 0.0, 500.0, 80.0, 1.0, key="gr_center")
     gr_gradient = pl.number_input("GR gradient (API per ft)", 0.01, 100.0, 2.0, 0.1, key="gr_gradient",
@@ -150,7 +150,7 @@ with well_tab:
         pl.caption(problem)
     advice = pl.button(
         "Replay the advice", callable=steer_well,
-        kwargs={"las": las, "survey_csv": survey, "gr_curve": gr_curve, "gr_center": gr_center,
+        kwargs={**({"log_data": log, "survey_data": survey} if log and survey else {}), "gr_curve": gr_curve, "gr_center": gr_center,
                 "gr_gradient": gr_gradient, "gr_min": gr_min, "gr_max": gr_max, "start_md_ft": start_md,
                 "step_ft": step, "tie_in_tvd_ft": tie_in},
         key="well", disabled=problem is not None)
