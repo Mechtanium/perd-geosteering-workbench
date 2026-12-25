@@ -2,7 +2,7 @@
 
 The Case study tab runs ``case_study`` and compares guided steering with two
 simple benchmarks. The Held-out study tab runs ``robustness_study``. The
-Uploaded well tab runs ``steer_well`` on the bundled example or on a LAS file
+Uploaded well tab runs ``steer_well`` on the bundled example or on a log file
 and a survey of the viewer.
 """
 

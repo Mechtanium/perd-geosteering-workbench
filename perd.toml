@@ -10,7 +10,7 @@
 class = "small"
 
 [workflow]
-summary = "Synthetic geosteering of a horizontal lateral with GR feedback, scored against the true layer, with hold and offset-plan benchmarks, a frozen held-out study and a replay of advice on an uploaded LAS well."
+summary = "Synthetic geosteering of a horizontal lateral with GR feedback, scored against the true layer, with hold and offset-plan benchmarks, a frozen held-out study and a replay of advice on your own well log."
 tags = ["drilling", "geosteering", "trajectory", "gamma-ray", "las", "horizontal-well", "simulation"]
 category = "Drilling"
 license = "MIT"

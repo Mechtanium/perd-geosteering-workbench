@@ -1,6 +1,6 @@
 # Geosteering Workbench
 
-Synthetic geosteering of a horizontal well. A gamma-ray (GR) sensor near the bit reveals the distance of the well from the centre of a target layer, and a feedback rule turns that distance into BUILD, HOLD or DROP commands within a dogleg limit. A withheld geological model then scores the share of the lateral inside the layer. The workflow also replays steering advice along one uploaded LAS well.
+Synthetic geosteering of a horizontal well. A gamma-ray (GR) sensor near the bit reveals the distance of the well from the centre of a target layer, and a feedback rule turns that distance into BUILD, HOLD or DROP commands within a dogleg limit. A withheld geological model then scores the share of the lateral inside the layer. The workflow also replays steering advice along one well log of the user.
 
 This workflow is a port of the [GeoSteering Workbench](https://github.com/Tanner-Eischen/GeoSteering) by Tanner Eischen, version 0.2.3, under the MIT licence. The original is a full Streamlit application with a project store, marker correlation, landing plans, run histories, an uncertainty ensemble and PDF reports. Its files stay in this repository, and its README is in `docs/UPSTREAM_README.md`.
 

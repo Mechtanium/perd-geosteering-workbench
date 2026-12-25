@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+
+- The summary names the user's own well log in place of an uploaded LAS well, since the page takes logs in the JSON Well Log Format.
+
 ## 0.2.0
 
 - The page takes the user's data from PERD's file manager with **Well log** and **Survey**, as JSON, in place of LAS and CSV uploads. `tools/to_json.py` makes such files.
